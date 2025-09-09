@@ -9,7 +9,7 @@ This project demonstrates how to use an **ESP32 with ESP-IDF** to:
 
 ## Features
 ✅ WiFi connection with configurable SSID & password  
-✅ UART input with echo (so you see what you type)  
+✅ File writing speed   
 ✅ File download with progress & speed logging  
 ✅ Stores file in SPIFFS (flash filesystem)  
 ✅ Reads back the file and prints to terminal  
