@@ -1,0 +1,36 @@
+Command: ninja all
+[1/4] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\esp-project\mainproject\build\esp-idf\esptool_py && D:\ESP\Espressif\frameworks\esp-idf-v5.5\tools\python_env\idf5.5_py3.11_env\Scripts\python.exe D:/ESP/Espressif/frameworks/esp-idf-v5.5/components/partition_table/check_sizes.py --offset 0x8000 partition --type app D:/esp-project/mainproject/build/partition_table/partition-table.bin D:/esp-project/mainproject/build/mainproject.bin"
+FAILED: esp-idf/esptool_py/CMakeFiles/app_check_size D:/esp-project/mainproject/build/esp-idf/esptool_py/CMakeFiles/app_check_size 
+C:\WINDOWS\system32\cmd.exe /C "cd /D D:\esp-project\mainproject\build\esp-idf\esptool_py && D:\ESP\Espressif\frameworks\esp-idf-v5.5\tools\python_env\idf5.5_py3.11_env\Scripts\python.exe D:/ESP/Espressif/frameworks/esp-idf-v5.5/components/partition_table/check_sizes.py --offset 0x8000 partition --type app D:/esp-project/mainproject/build/partition_table/partition-table.bin D:/esp-project/mainproject/build/mainproject.bin"
+Traceback (most recent call last):
+  File "D:\ESP\Espressif\frameworks\esp-idf-v5.5\components\partition_table\gen_esp32part.py", line 227, in from_csv
+    res.append(PartitionDefinition.from_csv(line, line_no + 1))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ESP\Espressif\frameworks\esp-idf-v5.5\components\partition_table\gen_esp32part.py", line 456, in from_csv
+    res.type = res.parse_type(fields[1])
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ESP\Espressif\frameworks\esp-idf-v5.5\components\partition_table\gen_esp32part.py", line 519, in parse_type
+    raise InputError("Field 'type' can't be left empty.")
+gen_esp32part.InputError: Field 'type' can't be left empty.
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "D:\ESP\Espressif\frameworks\esp-idf-v5.5\components\partition_table\check_sizes.py", line 142, in <module>
+    main()
+  File "D:\ESP\Espressif\frameworks\esp-idf-v5.5\components\partition_table\check_sizes.py", line 138, in main
+    check_partition(args.type, args.subtype, args.partition_table, args.binary)
+  File "D:\ESP\Espressif\frameworks\esp-idf-v5.5\components\partition_table\check_sizes.py", line 61, in check_partition
+    table, _ = PartitionTable.from_file(partition_table_file)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ESP\Espressif\frameworks\esp-idf-v5.5\components\partition_table\gen_esp32part.py", line 208, in from_file
+    return cls.from_csv(str_data), False
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\ESP\Espressif\frameworks\esp-idf-v5.5\components\partition_table\gen_esp32part.py", line 229, in from_csv
+    raise InputError(
+gen_esp32part.InputError: Error at line 19: Field 'type' can't be left empty.
+Please check extra_partition_subtypes.inc file in build/config directory
+[2/4] Performing build step for 'bootloader'
+[1/1] C:\WINDOWS\system32\cmd.exe /C "cd /D D:\esp-project\mainproject\build\bootloader\esp-idf\esptool_py && D:\ESP\Espressif\frameworks\esp-idf-v5.5\tools\python_env\idf5.5_py3.11_env\Scripts\python.exe D:/ESP/Espressif/frameworks/esp-idf-v5.5/components/partition_table/check_sizes.py --offset 0x8000 bootloader 0x1000 D:/esp-project/mainproject/build/bootloader/bootloader.bin"
+Bootloader binary size 0x6680 bytes. 0x980 bytes (8%) free.
+ninja: build stopped: subcommand failed.

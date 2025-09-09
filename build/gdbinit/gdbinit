@@ -1,0 +1,2 @@
+source D:/esp-project/mainproject/build/gdbinit/symbols
+source D:/esp-project/mainproject/build/gdbinit/connect

@@ -1,0 +1,90 @@
+Command: D:\ESP\Espressif\frameworks\esp-idf-v5.5\tools\python_env\idf5.5_py3.11_env\Scripts\python.exe D:\ESP\Espressif\frameworks\esp-idf-v5.5\tools/idf_monitor.py -p COM3 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 D:\esp-project\mainproject\build\mainproject.elf D:\esp-project\mainproject\build\bootloader\bootloader.elf --force-color -m 'D:\ESP\Espressif\frameworks\esp-idf-v5.5\tools\python_env\idf5.5_py3.11_env\Scripts\python.exe' 'D:\ESP\Espressif\frameworks\esp-idf-v5.5\tools\idf.py'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0030,len:6380
+ho 0 tail 12 room 4
+load:0x40078000,len:15916
+load:0x40080400,len:3860
+entry 0x40080638
+[0;32mI (29) boot: ESP-IDF v5.5 2nd stage bootloader[0m
+[0;32mI (29) boot: compile time Sep  8 2025 16:37:42[0m
+[0;32mI (29) boot: Multicore bootloader[0m
+[0;32mI (30) boot: chip revision: v3.1[0m
+[0;32mI (33) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (37) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (40) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (44) boot: Enabling RNG early entropy source...[0m
+[0;32mI (49) boot: Partition Table:[0m
+[0;32mI (51) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (57) boot:  0 nvs              WiFi data        01 02 00009000 00005000[0m
+[0;32mI (64) boot:  1 otadata          OTA data         01 00 0000e000 00002000[0m
+[0;32mI (71) boot:  2 app0             OTA app          00 10 00010000 00100000[0m
+[0;32mI (77) boot:  3 spiffs           Unknown data     01 82 00110000 000f0000[0m
+[0;32mI (84) boot: End of partition table[0m
+[0;32mI (87) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=1e2b0h (123568) map[0m
+[0;32mI (137) esp_image: segment 1: paddr=0002e2d8 vaddr=3ff80000 size=00020h (    32) load[0m
+[0;32mI (137) esp_image: segment 2: paddr=0002e300 vaddr=3ffb0000 size=01d18h (  7448) load[0m
+[0;32mI (143) esp_image: segment 3: paddr=00030020 vaddr=400d0020 size=a4420h (672800) map[0m
+[0;32mI (378) esp_image: segment 4: paddr=000d4448 vaddr=3ffb1d18 size=021e0h (  8672) load[0m
+[0;32mI (381) esp_image: segment 5: paddr=000d6630 vaddr=40080000 size=17e14h ( 97812) load[0m
+[0;32mI (431) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (431) boot: Disabling RNG early entropy source...[0m
+[0;32mI (442) cpu_start: Multicore app[0m
+[0;32mI (450) cpu_start: Pro cpu start user code[0m
+[0;32mI (450) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (450) app_init: Application information:[0m
+[0;32mI (450) app_init: Project name:     mainproject[0m
+[0;32mI (455) app_init: App version:      1[0m
+[0;32mI (458) app_init: Compile time:     Sep  8 2025 16:37:13[0m
+[0;32mI (463) app_init: ELF file SHA256:  3f781621d...[0m
+[0;32mI (467) app_init: ESP-IDF:          v5.5[0m
+[0;32mI (471) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (475) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (479) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (483) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (489) heap_init: At 3FFAE6E0 len 00001920 (6 KiB): DRAM[0m
+[0;32mI (494) heap_init: At 3FFB85C0 len 00027A40 (158 KiB): DRAM[0m
+[0;32mI (499) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (505) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (510) heap_init: At 40097E14 len 000081EC (32 KiB): IRAM[0m
+[0;32mI (517) spi_flash: detected chip: generic[0m
+[0;32mI (519) spi_flash: flash io: dio[0m
+[0;32mI (523) main_task: Started on CPU0[0m
+[0;32mI (533) main_task: Calling app_main()[0m
+[0;32mI (563) wifi:wifi driver task: 3ffc0558, prio:23, stack:6656, core=0[0m
+[0;32mI (573) wifi:wifi firmware version: f3dbad7[0m
+[0;32mI (573) wifi:wifi certification version: v7.0[0m
+[0;32mI (573) wifi:config NVS flash: enabled[0m
+[0;32mI (573) wifi:config nano formatting: disabled[0m
+[0;32mI (583) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (583) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (583) wifi:Init management short buffer num: 32[0m
+[0;32mI (593) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (593) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (603) wifi:Init static rx buffer num: 10[0m
+[0;32mI (603) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (613) wifi_init: rx ba win: 6[0m
+[0;32mI (613) wifi_init: accept mbox: 6[0m
+[0;32mI (613) wifi_init: tcpip mbox: 32[0m
+[0;32mI (613) wifi_init: udp mbox: 6[0m
+[0;32mI (623) wifi_init: tcp mbox: 6[0m
+[0;32mI (623) wifi_init: tcp tx win: 5760[0m
+[0;32mI (623) wifi_init: tcp rx win: 5760[0m
+[0;32mI (633) wifi_init: tcp mss: 1440[0m
+[0;32mI (633) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (633) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (643) phy_init: phy_version 4860,6b7a6e5,Feb  6 2025,14:47:07[0m
+[0;32mI (723) wifi:mode : sta (5c:01:3b:4a:86:c8)[0m
+[0;32mI (733) wifi:enable tsf[0m
+[0;32mI (733) CHECKER: Connecting to Wi-Fi...[0m
+[0;32mI (5733) CHECKER: Connected to Wi-Fi[0m
+[0;32mI (5793) CHECKER: SPIFFS Total: 896321, Used: 2259[0m
+[1;31mE (5803) esp-tls: couldn't get hostname for :www.textfiles.com: getaddrinfo() returns 202, addrinfo=0x0[0m
+[1;31mE (5803) transport_base: Failed to open a new connection: 32769[0m
+[1;31mE (5803) HTTP_CLIENT: Connection failed, sock < 0[0m
+[1;31mE (5813) CHECKER: Failed to open HTTP connection: ESP_ERR_HTTP_CONNECT[0m
+[0;32mI (5813) main_task: Returned from app_main()[0m

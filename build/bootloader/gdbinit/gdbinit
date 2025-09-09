@@ -1,0 +1,2 @@
+source D:/esp-project/mainproject/build/bootloader/gdbinit/symbols
+source D:/esp-project/mainproject/build/bootloader/gdbinit/connect

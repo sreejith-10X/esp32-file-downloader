@@ -1,0 +1,9 @@
+
+/build          # compiled files, object files, etc.
+sdkconfig.old   # backup of sdkconfig
+
+.vscode/        # your local IDE settings
+*.code-workspace
+
+.DS_Store       # macOS junk
+Thumbs.db       # Windows junk
