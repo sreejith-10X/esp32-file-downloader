@@ -18,19 +18,6 @@
 
 static const char *TAG = "FILE_DOWNLOADER";
 
-/* -------------------- Helpers -------------------- */
-
-/**
- * Read a line from UART with live echo.
- * - buf: buffer to store the line (null-terminated)
- * - max_len: buffer length
- * - timeout_ticks: total timeout in ticks (use pdMS_TO_TICKS(ms))
- * Returns number of bytes stored (excluding terminating NUL).
- *
- * This function echoes each received character immediately so the user
- * sees what they type. It stops when CR or LF is received or when the
- * timeout elapses.
- */
 static int uart_readline_echo(char *buf, size_t max_len, TickType_t timeout_ticks)
 {
     size_t idx = 0;
@@ -38,22 +25,18 @@ static int uart_readline_echo(char *buf, size_t max_len, TickType_t timeout_tick
     uint8_t ch;
 
     while (1) {
-        /* read one byte at a time with a small per-read timeout to remain responsive */
         int r = uart_read_bytes(UART_NUM_0, &ch, 1, pdMS_TO_TICKS(200));
         if (r > 0) {
-            /* echo it back immediately */
             uart_write_bytes(UART_NUM_0, (const char *)&ch, 1);
 
-            /* stop on CR or LF */
             if (ch == '\r' || ch == '\n') {
                 break;
             }
 
-            /* append to buffer if space */
             if (idx < max_len - 1) {
                 buf[idx++] = (char)ch;
             }
-            /* else: discard extra chars if buffer full */
+           
         }
 
         /* check overall timeout */
@@ -64,17 +47,13 @@ static int uart_readline_echo(char *buf, size_t max_len, TickType_t timeout_tick
 
     buf[idx] = '\0';
 
-    /* Clear any extra newline left in UART RX buffer (e.g., LF after CR) */
-    // Try to read one more byte non-blocking and discard if it's LF
     int r = uart_read_bytes(UART_NUM_0, &ch, 1, 0);
     if (r > 0 && ch != '\n') {
-        // If it wasn't a newline, put it back? (can't un-read). Usually it's '\n' so fine.
     }
 
     return (int)idx;
 }
 
-/* -------------------- WiFi & SPIFFS -------------------- */
 
 static void wifi_event_handler(void* arg, esp_event_base_t event_base,
                                int32_t event_id, void* event_data) {
@@ -123,7 +102,6 @@ void spiffs_init(void) {
     ESP_LOGI(TAG, "SPIFFS Total: %d, Used: %d", total, used);
 }
 
-/* -------------------- URL helpers & downloader -------------------- */
 
 void sanitize_url(char *url, size_t max_len) {
     if (strncmp(url, "http://", 7) != 0 && strncmp(url, "https://", 8) != 0) {
@@ -165,13 +143,13 @@ void download_file(const char *file_url) {
         return;
     }
 
-    char buffer[512];
+    char buffer[1024];
     int total_read = 0;
     int read_len = 0;
 
     TickType_t start_tick = xTaskGetTickCount();
 
-    while ((read_len = esp_http_client_read(client, buffer, sizeof(buffer))) > 0) {
+        while ((read_len = esp_http_client_read(client, buffer, sizeof(buffer))) > 0) {
         TickType_t write_start = xTaskGetTickCount();
         size_t written = fwrite(buffer, 1, read_len, f);
         TickType_t write_end = xTaskGetTickCount();
@@ -179,14 +157,17 @@ void download_file(const char *file_url) {
         total_read += read_len;
 
         TickType_t elapsed = xTaskGetTickCount() - start_tick;
-        float download_speed = (elapsed > 0) ? (total_read / 1024.0f) / (elapsed / (float)configTICK_RATE_HZ) : 0.0f;
+        float download_speed_kBps = (elapsed > 0) ? (total_read / 1024.0f) / (elapsed / (float)configTICK_RATE_HZ) : 0.0f;
+        float download_speed_kbps = download_speed_kBps * 8.0f;   // Convert to kbps
+
         float percent = (content_length > 0) ? (total_read * 100.0f / content_length) : 0.0f;
 
         float write_time_s = (write_end - write_start) / (float)configTICK_RATE_HZ;
-        float write_speed = (write_time_s > 0) ? (written / 1024.0f) / write_time_s : 0.0f;
+        float write_speed_kBps = (write_time_s > 0) ? (written / 1024.0f) / write_time_s : 0.0f;
+        float write_speed_kbps = write_speed_kBps * 8.0f;  // Convert to kbps
 
-        ESP_LOGI(TAG, "Downloaded: %d bytes (%.2f%%), Download Speed: %.2f kB/s, Write Speed: %.2f kB/s",
-                 total_read, percent, download_speed, write_speed);
+        ESP_LOGI(TAG, "Downloaded: %d bytes (%.2f%%), Download Speed: %.2f kbps, Write Speed: %.2f kbps",
+                 total_read, percent, download_speed_kbps, write_speed_kbps);
     }
 
     fclose(f);
@@ -210,16 +191,13 @@ void read_file(void) {
     ESP_LOGI(TAG, "File read complete");
 }
 
-/* -------------------- app_main -------------------- */
 
 void app_main(void) {
     nvs_flash_init();
     wifi_init();
     spiffs_init();
 
-    vTaskDelay(pdMS_TO_TICKS(5000));  // Give WiFi some time to come up
-
-    // UART config for input (we use UART0 which is also used by logs)
+    vTaskDelay(pdMS_TO_TICKS(5000));  
     uart_config_t uart_config = {
         .baud_rate = 115200,
         .data_bits = UART_DATA_8_BITS,
@@ -232,21 +210,16 @@ void app_main(void) {
 
     char url[256];
 
-    // Print prompt (logs may still appear; we'll reduce verbosity next)
     printf("\nEnter the file URL (max 255 chars): ");
     fflush(stdout);
 
-    // Temporarily suppress verbose logs so the prompt/input isn't interrupted by INFO logs
     esp_log_level_set("*", ESP_LOG_WARN);
 
-    // Read line with live echo; 15 second timeout
     int len = uart_readline_echo(url, sizeof(url), pdMS_TO_TICKS(15000));
 
-    // Restore default logging level (INFO) so your app logs come back
     esp_log_level_set("*", ESP_LOG_INFO);
 
     if (len > 0) {
-        // Trim any trailing CR/LF just in case (should already be removed)
         char *newline = strpbrk(url, "\r\n");
         if (newline) *newline = '\0';
 
